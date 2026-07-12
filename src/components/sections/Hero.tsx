@@ -8,7 +8,6 @@ import {
 } from "framer-motion";
 import { useRef } from "react";
 
-const travelers = ["AK", "RS", "KM", "AD"];
 
 const reveal: Variants = {
   hidden: {

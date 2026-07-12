@@ -10,12 +10,9 @@ import WhyChooseUs from "@/components/sections/WhyChoose";
 import Footer from "@/components/sections/Footer";
 import LoaderScreen from "@/components/sections/LoaderScreen";
 
-// import Gallery from "@/components/sections/Gallery";
 import Testimonials from "@/components/sections/TestimonialSection";
 import Faq from "@/components/sections/Faq";
 import BeyondRides from "@/components/sections/BeyondRides";
-// import Navbar from "@/components/sections/Navbar";
-// import WhatevaSection from "@/components/sections/WhatevaSection";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
