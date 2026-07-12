@@ -25,7 +25,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      <main className="w-full overflow-x-hidden">
+      <main className="w-full overflow-x-clip">
         <Hero />
 
         <About />

@@ -161,8 +161,20 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Use `overflow-x: clip` (not `hidden`) to prevent horizontal overflow.
+ * `overflow-x: hidden` coerces the computed `overflow-y` from `visible` to
+ * `auto`, which turns html/body into independent vertical scroll containers
+ * and causes a "double scroll" (scroll once for the inner container, again for
+ * the page). `clip` clips horizontally without establishing a scroll container.
+ */
 html,
 body {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Only the page (html) should scroll vertically. */
+body {
+  overflow-y: visible;
 }

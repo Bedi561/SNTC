@@ -78,7 +78,7 @@ export default function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto h-full max-w-[1600px] px-6 md:px-12 lg:px-20"
+        className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-center gap-9 px-6 md:block md:gap-0 md:px-12 lg:px-20"
       >
         {/* Large editorial headline */}
         <motion.div
@@ -93,23 +93,23 @@ export default function Hero() {
               },
             },
           }}
-          className="absolute left-6 top-[14%] md:left-12 lg:left-20"
+          className="order-1 md:absolute md:left-12 md:top-[14%] lg:left-20"
         >
           <motion.p
             variants={reveal}
-            className="text-[clamp(4.7rem,8vw,8rem)] leading-[0.8] text-white"
+            className="text-[clamp(3rem,13vw,4.5rem)] leading-[0.8] tracking-[-0.02em] text-white md:text-[clamp(4.7rem,8vw,8rem)]"
           >
-            <span className="font-google ml-[0.035em] tracking-[0.01em]">F</span>
-            <span className="font-playfair italic  tracking-[0.01em]">ind</span>
+            <span className="font-google tracking-[-0.02em]">F</span>
+            <span className="font-playfair italic tracking-[-0.02em]">ind</span>
           </motion.p>
 
           <motion.p
             variants={reveal}
-            className="mt-2 text-[clamp(4.7rem,8vw,8rem)] leading-[0.8] text-white"
+            className="mt-2 text-[clamp(3rem,13vw,4.5rem)] leading-[0.8] tracking-[-0.02em] text-white [word-spacing:-0.03em] md:text-[clamp(4.7rem,8vw,8rem)]"
           >
-            <span className="font-google tracking-[0.01em]">your </span>
-            <span className="font-google  tracking-[0.01em]">nex</span>
-            <span className="font-playfair italic tracking-[0.01em]">t</span>
+            <span className="font-google tracking-[-0.02em]">your </span>
+            <span className="font-google tracking-[-0.02em]">nex</span>
+            <span className="font-playfair italic tracking-[-0.02em]">t</span>
           </motion.p>
         </motion.div>
 
@@ -118,7 +118,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-6 top-[56%] max-w-[320px] md:left-12 lg:left-20"
+          className="order-3 max-w-[320px] md:absolute md:left-12 md:top-[56%] lg:left-20"
         >
           
 
@@ -141,7 +141,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute right-6 top-[40%] text-right md:right-12 lg:right-20"
+          className="order-4 md:absolute md:right-12 md:top-[40%] md:text-right lg:right-20"
         >
           <p className="text-lg tracking-[0.08em]">★★★★★ <span className="ml-1 tracking-normal">4.9/5</span></p>
           <p className="mt-1 text-sm text-white/90">
@@ -154,12 +154,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 34 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute bottom-[18%] right-6 text-right md:right-12 lg:right-20"
+          className="order-2 md:absolute md:bottom-[18%] md:right-12 md:text-right lg:right-20"
         >
-          <p className="font-google text-[clamp(4.5rem,9vw,9.8em)] leading-[0.75] tracking-[-0.02em]">
+          <p className="font-google text-[clamp(2.4rem,11vw,3.2rem)] leading-[0.75] tracking-[-0.02em] md:text-[clamp(4.5rem,9vw,9.8em)]">
             unforgettable
           </p>
-          <p className="font-google mt-5 text-[clamp(4.5rem,9vw,9.8em)] leading-[0.75] tracking-[-0.02em]">
+          <p className="font-google mt-3 text-[clamp(2.4rem,11vw,3.2rem)] leading-[0.75] tracking-[-0.02em] md:mt-5 md:text-[clamp(4.5rem,9vw,9.8em)]">
             <span className="font-playfair italic">ride.</span>
           </p>
         </motion.div>
