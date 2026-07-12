@@ -1,142 +1,94 @@
-/* eslint-disable react/jsx-key */
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 
-// simple icons
-const icons = [
-  <svg width="26" height="26" fill="none" stroke="currentColor">
-    <circle cx="13" cy="13" r="11" strokeWidth="2" />
-  </svg>,
-  <svg width="26" height="26" fill="none" stroke="currentColor">
-    <circle cx="13" cy="13" r="11" strokeWidth="2" />
-    <path d="M13 7v6h5" strokeWidth="2" />
-  </svg>,
-  <svg width="26" height="26" fill="none" stroke="currentColor">
-    <rect x="5" y="10" width="16" height="10" rx="2" strokeWidth="2" />
-    <path d="M5 14h16" strokeWidth="2" />
-  </svg>,
+const carePoints = [
+  {
+    number: "01",
+    title: "Chauffeurs who get it",
+    text: "Professional, punctual, and discreet.",
+  },
+  {
+    number: "02",
+    title: "Comfort, considered",
+    text: "Water, tissues, and a clean car, always.",
+  },
+  {
+    number: "03",
+    title: "Always reachable",
+    text: "Real support on call or WhatsApp.",
+  },
 ];
 
-export default function WhyChooseExactGrid() {
-  const ref = useRef(null);
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.15 } },
+};
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
+};
 
-  const imageY = useTransform(scrollYProgress, [0, 1], [50, -50]);
-  const leftTopX = useTransform(scrollYProgress, [0, 1], [-30, 0]);
-  const leftBottomX = useTransform(scrollYProgress, [0, 1], [-20, 0]);
-  const rightTopX = useTransform(scrollYProgress, [0, 1], [30, 0]);
-  const rightBottomX = useTransform(scrollYProgress, [0, 1], [20, 0]);
+export default function WhyChooseUs() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
     <section
       ref={ref}
-      className="w-full flex justify-center py-24 px-4 bg-white font-sans"
+      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#112840] md:px-12 md:py-32 lg:px-20"
     >
-      <div className="w-full max-w-[1320px] grid grid-cols-1 md:grid-cols-12 md:grid-rows-2 gap-2 min-h-[500px]">
-
-        {/* LEFT TOP */}
-        <motion.div
-          style={{ x: leftTopX }}
-          className="col-span-1 md:col-start-1 md:col-span-3 md:row-start-1 
-          flex flex-col gap-5 justify-center items-center p-8 text-center 
-          rounded-lg bg-[#1f4b68] text-white min-h-[300px] lg:min-h-[350px] font-sans"
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        className="mx-auto max-w-[1600px]"
+      >
+        <motion.p
+          variants={fadeUp}
+          className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#112840]/55"
         >
-          {icons[0]}
-          <div className="font-semibold text-2xl uppercase tracking-wide font-sans">
-            Your safety is our priority
-          </div>
-          <div className="text-base opacity-90 font-sans">
-            Geolocated rides, verified drivers, and a safety button for peace of mind.
-          </div>
-        </motion.div>
+          The KRUZE standard
+        </motion.p>
 
-        {/* LEFT BOTTOM */}
-        <motion.div
-          style={{ x: leftBottomX }}
-          className="col-span-1 md:col-start-1 md:col-span-3 md:row-start-2 
-          flex flex-col gap-5 justify-center items-center p-8 text-center 
-          rounded-lg bg-[#f8f9fa] text-[#1f4b68] min-h-[300px] md:min-h-[350px] font-sans"
+        <motion.h2
+          variants={fadeUp}
+          className="font-google max-w-5xl text-[clamp(3.4rem,6vw,7rem)] leading-[0.9] tracking-[-0.045em]"
         >
-          {icons[1]}
-          <div className="font-semibold text-2xl uppercase tracking-wide font-sans">
-            The highest quality standards
-          </div>
-          <div className="text-base opacity-90 font-sans">
-            Professional drivers, modern vehicles, and full journey control via the app.
-          </div>
-        </motion.div>
+          More care in every kilometre.
+        </motion.h2>
 
-        {/* CENTER IMAGE */}
-        <motion.div
-          style={{ y: imageY }}
-          className="col-span-1 md:col-start-4 md:col-span-5 md:row-start-1 
-          md:row-span-2 h-full w-full rounded-lg overflow-hidden max-h-[720px]"
-        >
-          <img
-            src="8.png"
-            alt="Safety Illustration"
-            className="w-full h-full object-cover"
-          />
-        </motion.div>
+        <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {carePoints.map((point) => (
+            <motion.div
+              key={point.title}
+              variants={fadeUp}
+              className="min-h-72 rounded-[2rem] bg-[#112840] p-8 text-[#F1F4F3] md:p-10"
+            >
+              <p className="text-xs tracking-[0.16em] text-[#F1F4F3]/45">
+                {point.number}
+              </p>
 
-        {/* RIGHT TOP */}
-        <motion.div
-          style={{ x: rightTopX }}
-          className="col-span-1 md:col-start-9 md:col-span-4 md:row-start-1 
-          flex flex-col justify-center p-10 rounded-lg bg-[#f8f9fa] text-[#1f4b68] 
-          min-h-[300px] md:min-h-[350px] font-sans"
-        >
-          <h2 className="text-4xl font-bold leading-tight mb-4 font-sans">
-            WHY <br />
-            <span className="text-black font-sans">CHOOSE US?</span>
-          </h2>
-          <p className="mt-2 font-medium text-[#156082] font-sans">
-            Safety, reliability, and support — every trip made to keep you confident.
-          </p>
-        </motion.div>
+              <h3 className="font-google mt-16 text-3xl tracking-[-0.035em]">
+                {point.title}
+              </h3>
 
-        {/* RIGHT BOTTOM */}
-        <div className="col-span-1 md:col-start-9 md:col-span-4 md:row-start-2 
-        grid grid-cols-2 gap-2 h-full">
-          
-          <motion.div
-            style={{ x: rightBottomX }}
-            className="col-span-1 flex flex-col gap-4 justify-center items-center p-8 
-            text-center rounded-lg bg-[#1f4b68] text-white 
-            min-h-[300px] md:min-h-[350px] font-sans"
-          >
-            {icons[2]}
-            <div className="font-semibold text-xl uppercase tracking-wide font-sans">
-              Clear and transparent prices
-            </div>
-            <div className="text-base opacity-90 font-sans">
-              No surge fees, upfront pricing, no surprises.
-            </div>
-          </motion.div>
-
-          <motion.div
-            style={{ x: rightBottomX }}
-            className="col-span-1 flex flex-col gap-4 justify-center items-center p-8 
-            text-center rounded-lg bg-[#156082] text-white 
-            min-h-[300px] md:min-h-[350px] font-sans"
-          >
-            {icons[0]}
-            <div className="font-semibold text-xl uppercase tracking-wide font-sans">
-              We&apos;re Here for You
-            </div>
-            <div className="text-base opacity-90 font-sans">
-              Our support team is ready anytime you need us.
-            </div>
-          </motion.div>
-
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#F1F4F3]/65">
+                {point.text}
+              </p>
+            </motion.div>
+          ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

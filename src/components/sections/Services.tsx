@@ -1,105 +1,110 @@
 "use client";
 
+import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { motion, useInView } from "motion/react";
-import { plusJakartaSans } from "../../font"; // ✅ add this
-import { Airplane, Car, Suitcase } from "iconoir-react";
 
-
-const features = [
+const services = [
   {
-    title: "Airport Travels",
+    number: "01",
+    title: "City Rides",
     description:
-      "Experience seamless, premium airport transfers designed for comfort, punctuality, and style — every trip starts and ends effortlessly.",
-    icon: <Airplane width={56} height={56} strokeWidth={1.5} />,
+      "Premium everyday rides across Delhi NCR, whenever your day needs to move.",
   },
   {
-    title: "On-Demand Rides",
+    number: "02",
+    title: "Airport Transfers",
     description:
-      "Request a ride anytime, anywhere — our premium fleet and professional drivers ensure comfort, reliability, and safety on demand.",
-    icon: <Car width={56} height={56} strokeWidth={1.5} />,
+      "Reliable pickups and drop-offs planned around your flight, not the other way around.",
   },
   {
-    title: "Corporate Mobility",
+    number: "03",
+    title: "Day Rentals",
     description:
-      "Tailored transport solutions for businesses — dedicated routes, executive rides, and complete mobility management for your teams.",
-    icon: <Suitcase width={56} height={56} strokeWidth={1.5} />,
+      "Keep a KRUZE with you for meetings, shopping, errands, or a full day out.",
+  },
+  {
+    number: "04",
+    title: "Outstation Trips",
+    description:
+      "Intercity travel that feels composed, comfortable, and completely on your time.",
   },
 ];
+
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.13 } },
+};
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
+};
+
 export default function Services() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
     <section
-      className={`py-32 px-6 sm:px-8 ${plusJakartaSans.className}`} // ✅ apply font here
       ref={ref}
+      id="services"
+      className="w-full bg-[#112840] px-6 py-24 text-[#F1F4F3] md:px-12 md:py-32 lg:px-20"
     >
-      <div className="max-w-[1320px] mx-auto">
-
-        {/* Horizontal line before the section */}
-        <motion.div
-          className="mb-12 h-px bg-neutral-300 w-full"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.7 }}
-        />
-
-        {/* Heading */}
-        <motion.h2
-          className="text-neutral-900 font-semibold text-left max-w-4xl mb-20"
-          style={{ lineHeight: 1.15 }}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        className="mx-auto max-w-[1600px]"
+      >
+        <motion.p
+          variants={fadeUp}
+          className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#F1F4F3]/50"
         >
-          <span className="block text-4xl sm:text-4xl lg:text-4xl">
-            Choose Your Experience
-          </span>
+          Ways to ride
+        </motion.p>
+
+        <motion.h2
+          variants={fadeUp}
+          className="font-google max-w-5xl text-[clamp(3.4rem,6vw,7rem)] leading-[0.9] tracking-[-0.045em]"
+        >
+          Built around your day.
         </motion.h2>
 
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {features.map((item, i) => (
+        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {services.map((service) => (
             <motion.div
-              key={item.title}
-              className="group relative bg-white border border-[#1f4b68] hover:border-[#1f4b68] transition-all duration-500 rounded-md"
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-              transition={{ duration: 0.8, delay: 0.2 + i * 0.15 }}
+              key={service.title}
+              variants={fadeUp}
+              className="group min-h-[280px] rounded-[2rem] bg-[#F1F4F3]/[0.07] p-8 transition duration-500 hover:-translate-y-2 hover:bg-[#F1F4F3]/[0.12] md:p-10"
             >
-              {/* Minimal corner accent */}
-              <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-[#1f4b68] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-[#1f4b68] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <p className="text-xs tracking-[0.16em] text-[#F1F4F3]/45">
+                {service.number}
+              </p>
 
-             <div className="p-12 flex flex-col min-h-[520px]">
+              <div className="mt-14">
+                <h3 className="font-google text-4xl tracking-[-0.04em]">
+                  {service.title}
+                </h3>
 
-  {/* Number */}
-  <div
-    className="mb-10 text-7xl font-bold tracking-[-0.03em] text-[#156082] 
-               transition-colors duration-500"
-  >
-    {String(i + 1).padStart(2, "0")}
-  </div>
+                <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#F1F4F3]/65">
+                  {service.description}
+                </p>
+              </div>
 
-  {/* Title */}
-  <h3 className="mb-4 text-3xl text-neutral-900 font-semibold leading-snug tracking-[-0.01em]">
-    {item.title}
-  </h3>
-
-  {/* Divider */}
-  <div className="w-14 h-[2px] bg-neutral-300/80 mb-6" />
-
-  {/* Description */}
-  <p className="text-neutral-600 text-[1.05rem] leading-relaxed font-medium tracking-[0.005em] flex-grow">
-    {item.description}
-  </p>
-</div>
-
+              <p className="mt-8 text-xl transition-transform duration-300 group-hover:translate-x-2">
+                &rarr;
+              </p>
             </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

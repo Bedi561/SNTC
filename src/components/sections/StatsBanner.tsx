@@ -82,28 +82,6 @@ export default function StatsBanner() {
         </motion.div>
       </div>
 
-      {/* Floating particles */}
-      {[...Array(10)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute bg-white/20 rounded-full"
-          style={{
-            width: Math.random() * 5 + 2,
-            height: Math.random() * 5 + 2,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            y: [0, -20, 0],
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: 4 + Math.random() * 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
     </section>
   );
 }

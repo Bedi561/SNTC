@@ -1,30 +1,45 @@
+"use client";
+
+import { AnimatePresence } from "framer-motion";
+import { useState } from "react";
+
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import WhyChooseUs from "@/components/sections/WhyChoose";
-// import Gallery from "@/components/sections/Gallery";
-import StatsBanner from "@/components/sections/StatsBanner";
-// import Testimonials from "@/components/sections/TestimonialSection";
-import ClientShowcase from "@/components/sections/ClientShowcase";
 import Footer from "@/components/sections/Footer";
+import LoaderScreen from "@/components/sections/LoaderScreen";
+
+// import Gallery from "@/components/sections/Gallery";
+import Testimonials from "@/components/sections/TestimonialSection";
+import Faq from "@/components/sections/Faq";
+import BeyondRides from "@/components/sections/BeyondRides";
 // import Navbar from "@/components/sections/Navbar";
 // import WhatevaSection from "@/components/sections/WhatevaSection";
 
-
 export default function Home() {
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
-    <main className="flex flex-col items-center justify-center" >
-      {/* <Navbar /> */}
-      <Hero />
-      {/* <WhatevaSection/> */}
-      <About />
-      <Services />
-      <WhyChooseUs />
-      
-      {/* <Testimonials /> */}
-      <ClientShowcase />
-      <StatsBanner />
-      <Footer />
-    </main>
+    <>
+      <AnimatePresence>
+        {isLoading && (
+          <LoaderScreen onComplete={() => setIsLoading(false)} />
+        )}
+      </AnimatePresence>
+
+      <main className="w-full overflow-x-hidden">
+        <Hero />
+
+        <About />
+        <Services />
+        <BeyondRides/>
+        <Testimonials />
+        <WhyChooseUs />
+        <Faq/>
+
+        <Footer />
+      </main>
+    </>
   );
 }

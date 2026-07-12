@@ -1,4 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap");
 
+.font-google {
+  font-family: "Google Sans Flex", "Google Sans Flex Placeholder", sans-serif;
+  font-weight: 400;
+}
+
+.font-playfair {
+  font-family: "Playfair Display", "Playfair Display Placeholder", serif;
+  font-weight: 400;
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +17,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 0 0% 2%; 
     --foreground: 0 0% 3.9%;
 
     --card: 0 0% 100%;
@@ -149,4 +159,10 @@
 /* Enable smooth scroll for anchor links */
 html {
   scroll-behavior: smooth;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
 }
