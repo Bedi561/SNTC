@@ -78,7 +78,7 @@ export default function BeyondRides() {
             Beyond everyday rides
           </p>
 
-          <h2 className="font-google mt-5 text-[clamp(2.8rem,5vw,6rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
+          <h2 className="font-google mt-5 text-[clamp(2.8rem,5vw,6rem)] leading-[0.92] tracking-[-0.055em]">
             More ways to move.
           </h2>
         </motion.div>

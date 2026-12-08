@@ -45,7 +45,7 @@ export default function Footer() {
 
         <div className="grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.7fr_0.7fr]">
           <div>
-            <p className="font-google text-3xl font-semibold tracking-[0.08em]">KRUZE</p>
+            <img src="/Group.png" alt="KRUZE" className="w-32 object-contain" />
 
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-[#F1F4F3]/60">
               Good rides, thoughtful details, and journeys that feel easy.
@@ -103,7 +103,10 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col justify-between gap-5 border-t border-[#F1F4F3]/15 py-7 text-xs text-[#F1F4F3]/55 sm:flex-row sm:items-center">
-          <p>© 2026 KRUZE</p>
+          <p className="flex items-center gap-2">
+            © 2026
+            <img src="/Group.png" alt="KRUZE" className="w-12 object-contain" />
+          </p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a

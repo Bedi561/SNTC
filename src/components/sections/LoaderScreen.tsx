@@ -38,7 +38,11 @@ export default function LoaderScreen({ onComplete }: LoaderScreenProps) {
         }}
         className="text-center"
       >
-        <p className="font-google text-4xl font-semibold tracking-[0.12em] text-white md:text-5xl">KRUZE</p>
+        <img
+          src="/Group.png"
+          alt="KRUZE"
+          className="mx-auto w-40 object-contain md:w-52"
+        />
 
         <motion.div
           initial={{ scaleX: 0 }}
