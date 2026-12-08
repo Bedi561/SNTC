@@ -38,11 +38,7 @@ export default function LoaderScreen({ onComplete }: LoaderScreenProps) {
         }}
         className="text-center"
       >
-        <img
-          src="/Group.png"
-          alt="KRUZE"
-          className="mx-auto w-40 object-contain md:w-52"
-        />
+        <p className="font-google text-4xl font-semibold tracking-[0.12em] text-white md:text-5xl">KRUZE</p>
 
         <motion.div
           initial={{ scaleX: 0 }}
@@ -61,7 +57,7 @@ export default function LoaderScreen({ onComplete }: LoaderScreenProps) {
           transition={{ duration: 0.4, delay: 0.5 }}
           className="mt-5 text-[10px] font-medium uppercase tracking-[0.28em] text-white/80"
         >
-          Premium mobility
+          Rides, made easy
         </motion.p>
 
         <motion.p

@@ -8,7 +8,7 @@ const faqs = [
   {
     question: "What areas do you operate in?",
     answer:
-      "We currently serve Delhi NCR and Hyderabad with premium corporate, airport, and on-demand mobility solutions.",
+      "We currently serve Delhi NCR and Hyderabad with corporate rides, airport transfers, and on-demand rides that keep your day moving.",
   },
   {
     question: "Can I schedule my ride in advance?",

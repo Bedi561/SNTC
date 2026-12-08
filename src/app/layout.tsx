@@ -4,7 +4,7 @@ import { plusJakartaSans } from "../font"; // use ONLY Plus Jakarta Sans
 
 export const metadata: Metadata = {
   title: "Kruze Cabs",
-  description: "Premium mobility, elevated with care, comfort, and attention to detail—every ride, every time.",
+  description: "Rides across Delhi NCR, made easy with comfort, care, and a little extra thought—every trip, every time.",
 };
 
 export default function RootLayout({

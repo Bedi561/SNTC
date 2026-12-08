@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-// import { Apple, Play } from "lucide-react"; // icons (lightweight + premium)
 
 export default function StatsBanner() {
   return (
@@ -31,8 +30,8 @@ export default function StatsBanner() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
         >
-          Your premium mobility companion — travel smarter, smoother, and in style.
-          Download the app and start your journey today.
+          Your ride plug for Delhi NCR — get there smoother, smarter, and in your own style.
+          Download the app and get moving.
         </motion.p>
 
         {/* Buttons */}

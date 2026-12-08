@@ -20,7 +20,7 @@ export default function Footer() {
         duration: 0.9,
         ease: [0.22, 1, 0.36, 1] as const,
       }}
-      className="relative w-full overflow-hidden bg-[#112840] px-6 pt-24 text-[#F1F4F3] md:px-12 md:pt-32 lg:px-20"
+      className="relative w-full overflow-hidden bg-[#0E2238] px-6 pt-24 text-[#F1F4F3] md:px-12 md:pt-32 lg:px-20"
     >
       <div className="relative z-10 mx-auto max-w-[1600px]">
         <div className="grid grid-cols-1 gap-10 border-b border-[#F1F4F3]/20 pb-20 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
@@ -40,25 +40,15 @@ export default function Footer() {
               travel, KRUZE your way.
             </p>
 
-            <a
-              href="#download"
-              className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#F1F4F3] px-7 py-4 text-sm font-medium text-[#112840] transition hover:gap-7"
-            >
-              Download the app <span className="text-lg">&rarr;</span>
-            </a>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.7fr_0.7fr]">
           <div>
-            <img
-              src="/Group.png"
-              alt="KRUZE"
-              className="w-32 object-contain"
-            />
+            <p className="font-google text-3xl font-semibold tracking-[0.08em]">KRUZE</p>
 
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-[#F1F4F3]/60">
-              Premium mobility, made more thoughtful with every journey.
+              Good rides, thoughtful details, and journeys that feel easy.
             </p>
           </div>
 
@@ -68,13 +58,7 @@ export default function Footer() {
             </p>
 
             <div className="mt-5 flex flex-col gap-3 text-sm">
-              <a href="#about" className="w-fit transition hover:text-[#F1F4F3]/60">
-                About KRUZE
-              </a>
-              <a href="#services" className="w-fit transition hover:text-[#F1F4F3]/60">
-                Services
-              </a>
-              <a href="#contact" className="w-fit transition hover:text-[#F1F4F3]/60">
+              <a href="tel:+918910111250" className="w-fit transition hover:text-[#F1F4F3]/60">
                 Contact us
               </a>
             </div>
@@ -86,14 +70,13 @@ export default function Footer() {
             </p>
 
             <div className="mt-5 flex flex-col gap-3 text-sm">
-              <a href="#" className="w-fit transition hover:text-[#F1F4F3]/60">
+              <a
+                href="https://www.instagram.com/kruze.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit transition hover:text-[#F1F4F3]/60"
+              >
                 Instagram
-              </a>
-              <a href="#" className="w-fit transition hover:text-[#F1F4F3]/60">
-                Facebook
-              </a>
-              <a href="#" className="w-fit transition hover:text-[#F1F4F3]/60">
-                LinkedIn
               </a>
             </div>
           </div>
@@ -112,23 +95,34 @@ export default function Footer() {
               >
                 KRUZE ETS &rarr;
               </a>
-              <a href="#contact" className="w-fit transition hover:text-[#F1F4F3]/60">
+              <a href="tel:+918910111250" className="w-fit transition hover:text-[#F1F4F3]/60">
                 Events & Weddings
               </a>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-5 border-t border-[#F1F4F3]/15 py-7 text-xs text-[#F1F4F3]/45 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} KRUZE Mobility. All rights reserved.</p>
+        <div className="flex flex-col justify-between gap-5 border-t border-[#F1F4F3]/15 py-7 text-xs text-[#F1F4F3]/55 sm:flex-row sm:items-center">
+          <p>© 2026 KRUZE</p>
 
-          <div className="flex gap-6">
-            <a href="/terms" className="transition hover:text-[#F1F4F3]">
-              Terms
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href="https://www.kruze.in/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#F1F4F3]"
+            >
+              Privacy Policy
             </a>
-            <a href="/privacy" className="transition hover:text-[#F1F4F3]">
-              Privacy
+            <a
+              href="https://www.kruze.in/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#F1F4F3]"
+            >
+              Terms &amp; Conditions
             </a>
+            <span>Delhi NCR</span>
           </div>
         </div>
       </div>

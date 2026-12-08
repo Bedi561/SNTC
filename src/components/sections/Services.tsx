@@ -8,7 +8,7 @@ const services = [
     number: "01",
     title: "City Rides",
     description:
-      "Premium everyday rides across Delhi NCR, whenever your day needs to move.",
+      "Everyday rides across Delhi NCR, whenever your day needs to move.",
   },
   {
     number: "02",
@@ -55,7 +55,7 @@ export default function Services() {
     <section
       ref={ref}
       id="services"
-      className="w-full bg-[#112840] px-6 py-24 text-[#F1F4F3] md:px-12 md:py-32 lg:px-20"
+      className="w-full bg-[#0E2238] px-6 py-24 text-[#F1F4F3] md:px-12 md:py-32 lg:px-20"
     >
       <motion.div
         variants={container}

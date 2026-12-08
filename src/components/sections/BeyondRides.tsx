@@ -22,7 +22,7 @@ const options = [
       { value: "100%", label: "guest coordination" },
     ],
     cta: "Plan guest mobility",
-    href: "#contact",
+    href: "tel:+918910111250",
   },
   {
     number: "02",
@@ -37,7 +37,7 @@ const options = [
       { value: "100%", label: "trip visibility" },
     ],
     cta: "Discover KRUZE ETS",
-    href: "https://kruze-ets.in",
+    href: "https://commute.kruze.in",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function BeyondRides() {
   return (
     <section
       ref={ref}
-      className="bg-[#F1F4F3] px-6 py-24 text-[#112840] md:px-12 md:py-32 lg:px-20"
+      className="bg-[#F1F4F3] px-6 py-24 text-[#0E2238] md:px-12 md:py-32 lg:px-20"
     >
       <div className="mx-auto max-w-[1600px]">
         <motion.div
@@ -74,11 +74,11 @@ export default function BeyondRides() {
           animate={isInView ? "visible" : "hidden"}
           className="mb-16 md:mb-24"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#112840]/55">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0E2238]/55">
             Beyond everyday rides
           </p>
 
-          <h2 className="font-google mt-5 text-[clamp(2.8rem,5vw,6rem)] leading-[0.92] tracking-[-0.055em]">
+          <h2 className="font-google mt-5 text-[clamp(2.8rem,5vw,6rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
             More ways to move.
           </h2>
         </motion.div>
@@ -87,7 +87,7 @@ export default function BeyondRides() {
           variants={reveal}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="border-t border-[#112840]/15"
+          className="border-t border-[#0E2238]/15"
         >
           {options.map((option, index) => {
             const isOpen = openIndex === index;
@@ -95,7 +95,7 @@ export default function BeyondRides() {
             return (
               <div
                 key={option.title}
-                className="border-b border-[#112840]/15"
+                className="border-b border-[#0E2238]/15"
               >
                 <button
                   type="button"
@@ -103,15 +103,28 @@ export default function BeyondRides() {
                   aria-expanded={isOpen}
                   className="grid w-full grid-cols-[36px_minmax(0,1fr)_24px] gap-x-5 gap-y-4 py-8 text-left md:grid-cols-[70px_minmax(0,1.45fr)_minmax(240px,0.65fr)_28px] md:items-center md:gap-x-8 md:gap-y-0 md:py-11"
                 >
-                  <span className="text-xs font-medium tracking-[0.16em] text-[#112840]/45">
+                  <span className="text-xs font-medium tracking-[0.16em] text-[#0E2238]/45">
                     {option.number}
                   </span>
 
                   <h3 className="font-google text-[clamp(2.25rem,4vw,5.2rem)] leading-[0.9] tracking-[-0.06em]">
-                    {option.title}
+                    {option.title === "KRUZE ETS" ? (
+                      <span className="flex flex-col items-start gap-3">
+                        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0E2238]/60">
+                          B2B SaaS for employee transport
+                        </span>
+                        <img
+                          src="/Group.png"
+                          alt="KRUZE ETS"
+                          className="h-auto w-[clamp(10rem,20vw,20rem)] brightness-0 object-contain"
+                        />
+                      </span>
+                    ) : (
+                      option.title
+                    )}
                   </h3>
 
-                  <p className="col-span-2 col-start-2 max-w-sm text-sm leading-relaxed text-[#112840]/65 md:col-span-1 md:col-start-auto md:text-base">
+                  <p className="col-span-2 col-start-2 max-w-sm text-sm leading-relaxed text-[#0E2238]/65 md:col-span-1 md:col-start-auto md:text-base">
                     {option.summary}
                   </p>
 
@@ -144,7 +157,7 @@ export default function BeyondRides() {
                               <p className="font-google text-2xl leading-none tracking-[-0.04em] md:text-3xl">
                                 {stat.value}
                               </p>
-                              <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#112840]/50">
+                              <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#0E2238]/50">
                                 {stat.label}
                               </p>
                             </div>
@@ -152,7 +165,7 @@ export default function BeyondRides() {
                         </div>
 
                         <div className="col-span-2 col-start-2 mt-9 max-w-sm md:col-span-1 md:col-start-3 md:mt-0">
-                          <p className="text-base leading-relaxed text-[#112840]/70">
+                          <p className="text-base leading-relaxed text-[#0E2238]/70">
                             {option.details}
                           </p>
 
@@ -168,7 +181,7 @@ export default function BeyondRides() {
                                 ? "noreferrer"
                                 : undefined
                             }
-                            className="mt-7 inline-flex items-center gap-3 border-b border-[#112840] pb-1.5 text-sm font-medium transition-[gap] hover:gap-5"
+                            className="mt-7 inline-flex items-center gap-3 border-b border-[#0E2238] pb-1.5 text-sm font-medium transition-[gap] hover:gap-5"
                           >
                             {option.cta}
                             <span aria-hidden="true">&rarr;</span>

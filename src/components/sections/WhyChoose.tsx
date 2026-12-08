@@ -45,7 +45,7 @@ export default function WhyChooseUs() {
   return (
     <section
       ref={ref}
-      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#112840] md:px-12 md:py-32 lg:px-20"
+      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#0E2238] md:px-12 md:py-32 lg:px-20"
     >
       <motion.div
         variants={container}
@@ -55,7 +55,7 @@ export default function WhyChooseUs() {
       >
         <motion.p
           variants={fadeUp}
-          className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#112840]/55"
+          className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#0E2238]/55"
         >
           The KRUZE standard
         </motion.p>
@@ -72,7 +72,7 @@ export default function WhyChooseUs() {
             <motion.div
               key={point.title}
               variants={fadeUp}
-              className="min-h-72 rounded-[2rem] bg-[#112840] p-8 text-[#F1F4F3] md:p-10"
+              className="min-h-72 rounded-[2rem] bg-[#0E2238] p-8 text-[#F1F4F3] md:p-10"
             >
               <p className="text-xs tracking-[0.16em] text-[#F1F4F3]/45">
                 {point.number}
@@ -88,6 +88,7 @@ export default function WhyChooseUs() {
             </motion.div>
           ))}
         </div>
+
       </motion.div>
     </section>
   );

@@ -5,7 +5,7 @@ import { useRef } from "react";
 
 const features = [
   ["01", "Always on time"],
-  ["02", "Premium comfort"],
+  ["02", "Comfort that hits different"],
   ["03", "24/7 support"],
   ["04", "Made for you"],
 ];
@@ -41,7 +41,7 @@ export default function About() {
     <section
       ref={ref}
       id="about"
-      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#112840] md:px-12 md:py-32 lg:px-20"
+      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#0E2238] md:px-12 md:py-32 lg:px-20"
     >
       <motion.div
         variants={containerStagger}
@@ -52,7 +52,7 @@ export default function About() {
         <div>
           <motion.p
             variants={fadeUp}
-            className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#112840]/55"
+            className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#0E2238]/55"
           >
             About KRUZE
           </motion.p>
@@ -70,14 +70,14 @@ export default function About() {
             <div
               key={title}
               className={`min-h-40 py-6 ${
-                index < 2 ? "border-b border-[#112840]/15" : ""
+                index < 2 ? "border-b border-[#0E2238]/15" : ""
               } ${
                 index % 2 === 0
-                  ? "border-r border-[#112840]/15 pr-6"
+                  ? "border-r border-[#0E2238]/15 pr-6"
                   : "pl-6"
               }`}
             >
-              <p className="text-xs tracking-[0.14em] text-[#112840]/45">
+              <p className="text-xs tracking-[0.14em] text-[#0E2238]/45">
                 {number}
               </p>
 

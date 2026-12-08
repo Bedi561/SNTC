@@ -27,7 +27,7 @@ const faqItems = [
   {
     question: "Can I book rides for an event or wedding?",
     answer:
-      "Yes. KRUZE can arrange premium guest mobility for weddings, events, and special occasions.",
+      "Yes. We can sort guest rides for weddings, events, and special occasions, so everyone gets there smoothly.",
   },
   {
     question: "Does KRUZE provide outstation trips?",
@@ -65,7 +65,7 @@ export default function Faq() {
   return (
     <section
       ref={ref}
-      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#112840] md:px-12 md:py-32 lg:px-20"
+      className="w-full bg-[#F1F4F3] px-6 py-24 text-[#0E2238] md:px-12 md:py-32 lg:px-20"
     >
       <div className="mx-auto max-w-[1600px]">
         <motion.div
@@ -74,7 +74,7 @@ export default function Faq() {
           animate={isInView ? "visible" : "hidden"}
           className="mx-auto max-w-5xl text-center"
         >
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#112840]/55">
+          <p className="mb-6 text-xs font-medium uppercase tracking-[0.22em] text-[#0E2238]/55">
             FAQ
           </p>
 
@@ -90,17 +90,17 @@ export default function Faq() {
             animate={isInView ? "visible" : "hidden"}
             className="h-fit rounded-[2rem] bg-[#E1E8E7] p-8 md:p-10"
           >
-            <p className="text-xs uppercase tracking-[0.2em] text-[#112840]/55">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#0E2238]/55">
               Talk to us
             </p>
 
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#112840]/70">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#0E2238]/70">
               Our team is here to help. Reach out and we will reply shortly.
             </p>
 
             <a
-              href="#contact"
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#112840] px-5 py-3 text-sm font-medium text-[#F1F4F3] transition hover:gap-5"
+              href="tel:+918910111250"
+              className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#0E2238] px-5 py-3 text-sm font-medium text-[#F1F4F3] transition hover:gap-5"
             >
               Contact us <span>&rarr;</span>
             </a>
@@ -117,7 +117,7 @@ export default function Faq() {
               return (
                 <div
                   key={item.question}
-                  className="border-b border-[#112840]/15 first:border-t"
+                  className="border-b border-[#0E2238]/15 first:border-t"
                 >
                   <button
                     type="button"
@@ -145,7 +145,7 @@ export default function Faq() {
                         transition={{ duration: 0.35 }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-2xl pb-7 text-sm leading-relaxed text-[#112840]/70">
+                        <p className="max-w-2xl pb-7 text-sm leading-relaxed text-[#0E2238]/70">
                           {item.answer}
                         </p>
                       </motion.div>
